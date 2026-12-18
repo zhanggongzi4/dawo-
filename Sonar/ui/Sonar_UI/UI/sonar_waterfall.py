@@ -151,7 +151,7 @@ class Waterfall:
 
     def add(self, frame, settings, scan, envelope, adaptive=True, base_settings=None):
         # 温度改变实时声速与搜索终点，只在用户切换参数或量程时清空历史。
-        key = frame.rate, base_settings or settings, adaptive
+        key = frame.rate, base_settings or settings, adaptive, frame.raw[2:3] == b"\x08"
         if self.scale_key != key or bool(self.carrier) != bool(frame.carrier_hz):
             self.__init__()
             self.scale_key = key

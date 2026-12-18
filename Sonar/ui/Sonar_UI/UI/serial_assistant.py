@@ -9,7 +9,7 @@ from sonar_control import GET_CONFIG, REPLY, SET_PROFILE, HPF_BANDS, decode_repl
 from sonar_depth import DepthSettings, NEAR_SETTINGS, BUCKET_SETTINGS, AUTO_SETTINGS
 from sonar_echo import find_echoes
 from sonar_capture import CaptureWindow
-from sonar_size import SizeTracker, supported
+from sonar_size import SizeTracker, supported, low_pool
 from sonar_stream import FrameStream, open_serial, SerialReader, serial_ports
 from sonar_temperature import compensate
 from sonar_v1 import waterfall_demo
@@ -467,12 +467,18 @@ class SerialAssistant:
     def update_size(self, frame):
         if self.size_tracker is None:
             return
-        if self.simulated or not supported(frame):
+        if self.simulated or not (supported(frame) or low_pool(frame)):
             self.size_tracker.rows.clear()
             self.last_size = ''
-            self.size_text.set('不适用 · 仅适用旧标定帧或 600 kHz 单频浅水帧')
+            self.size_text.set('不适用 · 需要浅水单频标定配置')
             return
         row, hit = self.size_tracker.update(frame)
+        if low_pool(frame):
+            self.last_size = ''
+            state = (f'双峰候选 {row.depth_cm:.1f} cm' if row else
+                     f'连续双峰 {len(self.size_tracker.rows)}/5')
+            self.size_text.set(f'100 kHz · {state} · 体长未标定')
+            return
         if hit:
             self.last_size = f'上次匹配 #{frame.frame_id} · 疑似 20–25 cm'
             self.size_text.set(f'疑似 20–25 cm · 距 {row.depth_cm:.1f} cm · 峰 {row.peak_adc:.0f} ADC'

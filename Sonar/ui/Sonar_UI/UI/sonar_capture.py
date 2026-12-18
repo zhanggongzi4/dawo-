@@ -9,9 +9,9 @@ from pathlib import Path
 from collections import deque
 from dataclasses import astuple
 from statistics import median, quantiles
-from sonar_size import measure, supported, aggregate, EchoSize
+from sonar_size import measure, supported, low_pool, aggregate, EchoSize
 
-ROOT = Path(__file__).resolve().parents[4]/'104_tmp'/'fish1217'/'live'
+ROOT = Path(r'D:\work\internship\1_weike\100_projects\dawo\104_tmp\fish1217\live')
 LABEL = '鲫鱼 · 体长 20–25 cm（给定） · 俯视宽约 4 cm（照片估计）'
 
 
@@ -20,6 +20,8 @@ class Capture:
         self.path = root/datetime.now().strftime('%Y%m%d_%H%M%S_%f')
         self.path.mkdir(parents=True)
         self.rows = deque(maxlen=5)
+        self.band = None
+        self.by_band = {}
         self.windows = deque(maxlen=2000)
         self.n = self.accepted = self.total = self.segments = self.gaps = 0
         self.last = self.latest = None
@@ -38,10 +40,23 @@ class Capture:
         self.raw.flush()
         self.n += 1
         row = measure(f)
+        band = '不适用'
+        if low_pool(f):
+            band = '100 kHz'
+        elif supported(f):
+            band = '600 kHz' if f.raw[2] == 9 else 'V5'
+        changed = band != self.band
+        self.band = band
+        if band not in self.by_band:
+            self.by_band[band] = dict(frames=0,candidates=0,windows=0,rows=deque(maxlen=2000))
+        group = self.by_band[band]
+        self.windows = group['rows']
+        group['frames'] += 1
+        group['candidates'] += int(row is not None)
         gap = self.last is not None and f.frame_id != (self.last+1)%2**32
         self.gaps += int(gap)
         self.last = f.frame_id
-        if gap or not row or (self.rows and abs(row.depth_cm-self.rows[-1].depth_cm)>1.5):
+        if changed or gap or not row or (self.rows and abs(row.depth_cm-self.rows[-1].depth_cm)>1.5):
             self.rows.clear()
         if row:
             self.accepted += 1
@@ -50,8 +65,10 @@ class Capture:
             self.rows.append(row)
             self.state = f'候选回波 {len(self.rows)}/5 · 距 {row.depth_cm:.1f} cm · 峰值 {row.peak_adc:.0f} ADC'
         else:
-            self.state = '未分离出合格近峰' if supported(f) else '采样配置不适用，仅保存原始帧'
+            self.state = '未分离出合格近峰' if supported(f) or low_pool(f) else '采样配置不适用，仅保存原始帧'
+        self.state = f'{band} · {self.state}'
         ready = len(self.rows)==5
+        group['windows'] += int(ready)
         if ready:
             self.latest = self.last
             self.windows.append(aggregate(self.rows))
@@ -62,17 +79,23 @@ class Capture:
         if self.n==1 or self.n%20==0 or ready and self.total==1:
             self.save()
 
-    def save(self):
+    @staticmethod
+    def stats(rows):
         stats = {}
         for key in EchoSize.__annotations__:
-            vals = [getattr(r,key) for r in self.windows]
+            vals = [getattr(r,key) for r in rows]
             if vals:
                 q = quantiles(vals,n=20,method='inclusive') if len(vals)>1 else vals*19
                 stats[key] = [round(x,3) for x in (q[0],median(vals),q[-1])]
+        return stats
+
+    def save(self):
+        bands = {name:dict(frames=g['frames'], candidates=g['candidates'], windows=g['windows'],
+                           p05_p50_p95=self.stats(g['rows'])) for name,g in self.by_band.items()}
         data = dict(label=LABEL,assumed_bottom_cm=44,range_cm=[30,40],frames=self.n,
                     discontinuities=self.gaps,candidates=self.accepted,segments=self.segments,
                     windows=self.total,latest_window_frame=self.latest,rolling_count=len(self.windows),
-                    p05_p50_p95=stats,note='连续五帧中位数，最多最近2000个重叠窗口。未确认目标身份，半高宽不是体宽。')
+                    active_band=self.band,by_band=bands,p05_p50_p95=self.stats(self.windows),note='连续五帧中位数，最多最近2000个重叠窗口。未确认目标身份，半高宽不是体宽。')
         tmp = self.path/'summary.tmp'
         tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf8')
         tmp.replace(self.path/'summary.json')
@@ -153,8 +176,10 @@ class CaptureWindow(tk.Toplevel):
     def refresh(self):
         c=self.session
         self.info.set(f'{self.app.port.port} · 已收 {c.n} 帧 · 候选 {c.accepted} 帧 · 帧号中断 {c.gaps} 次\n'
-                      f'{c.state}\n连续段 {c.segments} · 五帧窗口 {c.total} · 上次入选 #{c.latest or "—"}')
-        if c.n>1 and len(c.rows)<5:return
+                      f'{c.state}\n累计连续段 {c.segments} · 五帧窗口 {c.total} · 上次入选 #{c.latest or "—"}')
+        if c.n>1 and len(c.rows)<5 and getattr(self,'last_group',None) is c.windows:
+            return
+        self.last_group = c.windows
         for line,key in zip(self.cells,EchoSize.__annotations__):
             vals=[getattr(r,key)/(1e6 if key=='energy' else 1) for r in c.windows]
             q=quantiles(vals,n=20,method='inclusive') if len(vals)>1 else vals*19

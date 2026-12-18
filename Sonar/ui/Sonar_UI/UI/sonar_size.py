@@ -1,5 +1,6 @@
 """44 cm 测试池单鱼模板。距离按水底峰对齐，幅值为基线扣除后的 ADC。"""
 from collections import deque
+from sonar_echo import low_band_rise
 from dataclasses import dataclass
 from statistics import median
 import json
@@ -15,12 +16,48 @@ class EchoSize:
     bottom_adc: float
 
 
+def low_pool(frame):
+    return (frame.raw[2:3] == b'\x08' and frame.rate == 500000 and
+            len(frame.samples) == 512 and frame.tx == 44)
+
+
+def low_pair(frame):
+    """44 cm 池的独立双峰试验。局部上升量用于选峰，原包络必须有真实谷底。"""
+    x = frame.samples
+    if any(v in (0,4095) for v in x[190:383]):
+        return None
+    rise = [0]*190 + low_band_rise(x,190)
+    smooth = {i:sum(x[i-3:i+4])/7 for i in range(220,380)}
+    b = max(range(324,365),key=rise.__getitem__)
+    if b in (324,364) or rise[b]<150:
+        return None
+    for i in sorted(range(b-93,b-39),key=rise.__getitem__,reverse=True):
+        h = rise[i]
+        if h < 150:
+            break
+        if not rise[i-1]<h>=rise[i+1]:
+            continue
+        valley = min(smooth[j] for j in range(i,b+1))
+        if min(smooth[i],smooth[b])-valley < max(75,.25*min(h,rise[b])):
+            continue
+        l = r = i
+        while l>220 and rise[l-1]>=h/2:
+            l-=1
+        while r<b and rise[r+1]>=h/2:
+            r+=1
+        if l>220 and r<b and 10<=r-l+1<=50:
+            return EchoSize(44-(b-i)*.15,h,(r-l+1)*.15,2*sum(v*v for v in rise[l:r+1]),rise[b])
+    return None
+
+
 def supported(frame):
     return (frame.rate == 500000 and frame.tx == 44 and len(frame.samples) == 512
             and frame.raw[2:3] in (b'\x05', b'\x09'))
 
 
 def measure(frame):
+    if low_pool(frame):
+        return low_pair(frame)
     if not supported(frame):
         return None
     x = frame.samples
@@ -56,18 +93,20 @@ def aggregate(rows):
 class SizeTracker:
     def __init__(self):
         self.rows = deque(maxlen=5)
-        self.last = None
+        self.last = self.version = None
         self.limits = json.loads(Path(__file__).with_name('fish_20_25.json').read_text(encoding='utf8'))['limits']
 
     def update(self, frame):
         row = measure(frame)
-        if (row is None or self.last != frame.frame_id-1 or
+        low = low_pool(frame)
+        if (row is None or self.last != frame.frame_id-1 or frame.raw[2:3] != self.version or
                 (self.rows and abs(row.depth_cm-self.rows[-1].depth_cm)>1.5)):
             self.rows.clear()
+        self.version = frame.raw[2:3]
         self.last = frame.frame_id
         if row:
             self.rows.append(row)
         if len(self.rows)<5:
             return None, False
         item = aggregate(self.rows)
-        return item, all(lo <= getattr(item,k) <= hi for k,(lo,hi) in self.limits.items())
+        return item, not low and all(lo <= getattr(item,k) <= hi for k,(lo,hi) in self.limits.items())

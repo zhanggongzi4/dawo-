@@ -47,6 +47,23 @@ class EchoScan:
     masked_count: int = 0  # 仅保留杂波密度统计，不输出这些目标
 
 
+def low_band_rise(data, start):
+    """浅水 100 kHz：以最近一个发射脉冲内的局部低点跟踪衰减背景。"""
+    from collections import deque
+    lows = deque()
+    rise = []
+    for i in range(start,len(data)):
+        block = data[max(start,i-3):i+4]
+        value = sum(block)/len(block)
+        while lows and i-lows[0][0] > 40:
+            lows.popleft()
+        while lows and lows[-1][1] >= value:
+            lows.pop()
+        lows.append((i,value))
+        rise.append(value-lows[0][1])
+    return rise
+
+
 def find_echoes(frame: Frame, settings: EchoSettings, *, envelope=None, skip_initial=False, adaptive=False) -> EchoScan:
     """可选输出扣除基线的整帧包络，屏蔽区填零，原始数据保持不变。"""
     if envelope is not None:
@@ -91,29 +108,33 @@ def find_echoes(frame: Frame, settings: EchoSettings, *, envelope=None, skip_ini
             if first >= last:
                 return EchoScan(issue='余振占满搜索窗口')
 
-    # 保持基线窗口与原始采样对齐，避免屏蔽距离改变远处波包的基线和门限。
-    # 分位数跟踪慢基线；宽回波占满窗口时需增大窗口并复验。
     width = max(8, points(settings.baseline_us))
-    anchors = []
-    for left in range(start, n, width):
-        block = sorted(data[left:left + width])
-        if anchors and len(block) < width // 2:
-            break
-        anchors.append((left + (len(block) - 1) / 2, block[len(block) // 4]))
-    segment = 0
-    residuals = []
-    for i in range(start, n):
-        while segment + 1 < len(anchors) and i > anchors[segment + 1][0]:
-            segment += 1
-        x0, y0 = anchors[segment]
-        baseline = y0
-        if segment + 1 < len(anchors):
-            x1, y1 = anchors[segment + 1]
-            baseline += (y1 - y0) * (i - x0) / (x1 - x0)
-        elif segment:
-            xp, yp = anchors[segment - 1]
-            baseline += (y0 - yp) * (i - x0) / (x0 - xp)
-        residuals.append(data[i] - baseline)
+    low = (frame.raw[2:3] in (b'\x06', b'\x08') and frame.rate == 500000 and n == 512)
+    if low:
+        residuals = low_band_rise(data, start)
+    else:
+        # 保持基线窗口与原始采样对齐，避免屏蔽距离改变远处波包的基线和门限。
+        # 分位数跟踪慢基线；宽回波占满窗口时需增大窗口并复验。
+        anchors = []
+        for left in range(start, n, width):
+            block = sorted(data[left:left + width])
+            if anchors and len(block) < width // 2:
+                break
+            anchors.append((left + (len(block) - 1) / 2, block[len(block) // 4]))
+        segment = 0
+        residuals = []
+        for i in range(start, n):
+            while segment + 1 < len(anchors) and i > anchors[segment + 1][0]:
+                segment += 1
+            x0, y0 = anchors[segment]
+            baseline = y0
+            if segment + 1 < len(anchors):
+                x1, y1 = anchors[segment + 1]
+                baseline += (y1 - y0) * (i - x0) / (x1 - x0)
+            elif segment:
+                xp, yp = anchors[segment - 1]
+                baseline += (y0 - yp) * (i - x0) / (x0 - xp)
+            residuals.append(data[i] - baseline)
 
     if envelope is not None:
         blank_end = max(start, mask_end)
@@ -130,6 +151,9 @@ def find_echoes(frame: Frame, settings: EchoSettings, *, envelope=None, skip_ini
     for left in range(0, len(residuals), block_size):
         block = residuals[left:left+block_size]
         if adaptive and len(block) > 8:
+            if low:
+                # 平滑后的差分会低估底噪，保留原始 ADC 的自适应噪声约束。
+                block = data[start+left:start+left+block_size]
             noise = median(abs(b-a) for a,b in zip(block, block[1:]))
             floors.append(max(threshold, 5*noise))
         else:
