@@ -150,15 +150,31 @@ python serial_assistant.py
 
 ## 代码结构与后续扩展
 
-| 模块 | 已有能力 |
+运行 `python serial_assistant.py` 或双击原启动脚本。根目录的旧模块名保留给现有测试和外部回放脚本。新增代码直接从下表的包导入。
+
+| 目录 | 职责与入口 |
 | --- | --- |
-| `sonar_v1.py` | V1 分包、CRC、有效帧 `Frame`、原始字节与样点时间。 |
-| `sonar_fish.py` | 水中目标分离、轨迹匹配、短时漏检处理和鱼标分级。 |
-| `sonar_stream.py` | 实时串口和录波共用的 `FrameStream`，统计缺帧并保存原始字节。 |
-| `sonar_echo.py` | 屏蔽振铃、慢基线补偿、波包检测。`find_echoes()` 返回按时间排列的 `EchoScan`，包含候选波包的前沿、结束点、扣基线峰值和质量状态。 |
-| `sonar_depth.py` | `select_bottom()` 从现有候选选水底并返回 `DepthResult`；`echo_distance_m()` 是通用的回波距离换算；`detect_depth()` 是两步合并的快捷入口。 |
-| `sonar_waveform.py` | 绘制原始 ADC，可接收额外的样点标记。 |
-| `serial_assistant.py` | Tkinter 窗口、按钮和定时调度，把已校验帧交给上述模块。 |
+| `communication/` | `transport` 负责串口和后台读线程，`protocol` 解析 V1～V9，`control` 处理命令与应答。 |
+| `model/` | `frame` 保存原始帧，`fish_target` 定义目标和测量值，`sonar_result` 定义回波、底距及每帧结果。 |
+| `algorithm/` | `processor.SonarProcessor.process` 串联温补、回波检测、测底和鱼迹跟踪。可选的 `size.SizeTracker` 仍只在新收帧时更新，重新绘图不会重复计数。 |
+| `render/` | `waveform` 绘制 ADC，`waterfall` 绘制瀑布图和鱼标，`terrain` 负责地形插值与填色。 |
+| `storage/` | `recorder` 保存实验原始帧、CSV 和 JSON，`replay` 提供离线帧迭代和模拟数据。 |
+| `application/` | `main` 管理主窗口、参数和事件调度，`capture` 管理标定采集窗口。 |
+
+在 UI 目录中可直接离线处理录波。每条独立数据流使用一个处理器，按顺序输入帧。
+
+```python
+from algorithm.depth import AUTO_SETTINGS, frame_mode, mode_settings
+from algorithm.processor import SonarProcessor
+from storage.replay import iter_frames
+
+processor = SonarProcessor()
+with open("raw.bin", "rb") as recording:
+    for frame in iter_frames(recording):
+        settings = mode_settings(frame_mode(frame), AUTO_SETTINGS)
+        result = processor.process(frame, settings)
+        print(result.frame_id, result.depth.depth_m, result.temperature_c, result.marks)
+```
 
 - **水深测试**：用 `FrameStream.read_next()` 读取 A/B 录波，按帧使用 `find_echoes(..., skip_initial=True, adaptive=True)` 和同一个 `BottomTracker.update()` 批量重算；可独立于窗口对比尺量值。现有 `test_serial_assistant.py` 验证软件链路，真实精度仍需实测。
 - **鱼的深度**：接收一次 `find_echoes()` 的结果，只把水底前且质量合格的波包作为待识别目标，再用 `echo_distance_m()` 换算。过门限的波包不等于鱼，识别策略单独实现。

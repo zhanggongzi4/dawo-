@@ -1,5 +1,5 @@
 import tkinter as tk
-from serial_assistant import SerialAssistant
+from application.main import SerialAssistant
 
 if __name__ == '__main__':
     root = tk.Tk()
