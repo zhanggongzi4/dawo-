@@ -1,0 +1,22 @@
+# Python and local IDE state
+venv/
+.venv/
+__pycache__/
+*.pyc
+.idea/
+.DS_Store
+
+# Keil build output and local user settings
+/firmware/Sonar_MCU/sonar/MDK-ARM/sonar/
+/firmware/Sonar_MCU/sonar/MDK-ARM/sonar_ui/
+/firmware/Sonar_MCU/sonar/MDK-ARM/sonar_ui2/
+*.uvguix.*
+*.bak_*
+*.lst
+/firmware/**/*.log
+
+# Local editor history and PCB backups
+.history/
+backups/
+*-backups/
+*.kicad_prl

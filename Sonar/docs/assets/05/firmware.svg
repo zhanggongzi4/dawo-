@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="920" viewBox="0 0 680 920"><title>单片机软件分层与硬件接口</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M340,82 L340,123 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M340,184 L340,225 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M340,286 L340,327 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M313,388 L313,401 Q313,408 306,408 L192,408 Q185,408 185,415 L185,429 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M185,490 L185,531 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M185,592 L185,605 Q185,612 192,612 L306,612 Q313,612 313,619 L313,633 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M340,694 L340,735 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M367,388 L367,401 Q367,408 374,408 L488,408 Q495,408 495,415 L495,429 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M495,490 L495,503 Q495,510 488,510 L374,510 Q367,510 367,517 L367,633 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M286,796 L286,809 Q286,816 279,816 L147,816 Q140,816 140,823 L140,837 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M340,796 L340,837 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M394,796 L394,809 Q394,816 401,816 L533,816 Q540,816 540,823 L540,837 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<rect x="259" y="22" width="162" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="340" y="57.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">Keil 构建目标</text>
+<rect x="249.5" y="124" width="181" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="340" y="159.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">系统与外设初始化</text>
+<rect x="259" y="226" width="162" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="340" y="261.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">RTOS 采集任务</text>
+<rect x="247.5" y="328" width="185" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="340" y="363.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">APP 声纳收发调度</text>
+<rect x="83.5" y="430" width="203" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="185" y="465.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">Board 板级对象绑定</text>
+<rect x="396.5" y="430" width="197" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="495" y="465.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">协议封包与控制服务</text>
+<rect x="86" y="532" width="198" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="185" y="567.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">TUSS4470 器件驱动</text>
+<rect x="262" y="634" width="156" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="340" y="669.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">BSP 硬件接口</text>
+<rect x="262" y="736" width="156" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="340" y="771.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">STM32F1 HAL</text>
+<rect x="62" y="838" width="156" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="140" y="873.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">SPI 与 GPIO</text>
+<rect x="262" y="838" width="156" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="340" y="873.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">TIM 与 ADC</text>
+<rect x="460.5" y="838" width="159" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="540" y="873.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">USART 与 DMA</text>
+</svg>

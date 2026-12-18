@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="920" viewBox="0 0 680 920"><title>回波处理与探鱼流程</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M285,82 L285,123 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M258,184 L258,197 Q258,204 256.5,204 L256.5,204 Q255,204 255,211 L255,225 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M255,286 L255,327 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M255,388 L255,429 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M282,490 L282,503 Q282,510 289,510 L428,510 Q435,510 435,517 L435,531 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M228,490 L228,503 Q228,510 221,510 L182,510 Q175,510 175,517 L175,633 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M175,694 L175,707 Q175,714 182,714 L251,714 Q258,714 258,721 L258,837 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M329,184 L329,197 Q329,204 336,204 L583,204 Q590,204 590,211 L590,606 Q590,613 583,613 L528,613 Q521,613 521,620 L521,633 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M435,592 L435,633 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M465,694 L465,735 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M465,796 L465,809 Q465,816 458,816 L319,816 Q312,816 312,823 L312,837 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<rect x="207" y="22" width="156" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="285" y="57.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">ADC 回波采集</text>
+<rect x="207" y="124" width="156" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="285" y="159.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">公共信号处理</text>
+<rect x="177" y="226" width="156" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="255" y="261.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">水底回波识别</text>
+<rect x="177" y="328" width="156" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="255" y="363.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">计算水底深度</text>
+<rect x="156.5" y="430" width="197" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="255" y="465.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">水底跟踪与异常处理</text>
+<rect x="344.5" y="532" width="181" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="435" y="567.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">确定有效探鱼范围</text>
+<rect x="97" y="634" width="156" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="175" y="669.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">地形轮廓绘制</text>
+<rect x="374.5" y="634" width="181" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="465" y="669.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">鱼类候选目标检测</text>
+<rect x="366.5" y="736" width="197" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="465" y="771.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">鱼迹跟踪与深度估计</text>
+<rect x="202.5" y="838" width="165" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="285" y="873.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">探鱼器显示界面</text>
+</svg>

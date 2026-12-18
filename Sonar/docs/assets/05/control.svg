@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="716" viewBox="0 0 680 716"><title>量程与触发配置确认</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M340,82 L340,123 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M286,184 L286,197 Q286,204 279,204 L147,204 Q140,204 140,211 L140,225 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M140,286 L140,299 Q140,306 147,306 L279,306 Q286,306 286,313 L286,327 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M340,388 L340,429 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M340,490 L340,531 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M313,592 L313,605 Q313,612 306,612 L192,612 Q185,612 185,619 L185,633 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M340,184 L340,225 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M340,286 L340,327 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M394,184 L394,197 Q394,204 401,204 L533,204 Q540,204 540,211 L540,225 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M540,286 L540,299 Q540,306 533,306 L401,306 Q394,306 394,313 L394,327 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M367,592 L367,605 Q367,612 374,612 L488,612 Q495,612 495,619 L495,633 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<rect x="241.5" y="22" width="197" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="340" y="57.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">上位机发送控制请求</text>
+<rect x="257.5" y="124" width="165" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="340" y="159.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">单片机帧间解析</text>
+<rect x="62" y="226" width="156" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="140" y="261.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">量程选择</text>
+<rect x="262" y="226" width="156" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="340" y="261.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">触发方式</text>
+<rect x="462" y="226" width="156" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="540" y="261.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">收发参数</text>
+<rect x="257.5" y="328" width="165" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="340" y="363.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">校验并应用配置</text>
+<rect x="257.5" y="430" width="165" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="340" y="465.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">返回同序号应答</text>
+<rect x="257.5" y="532" width="165" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="340" y="567.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">上位机检查状态</text>
+<rect x="94.5" y="634" width="181" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="185" y="669.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">成功后核对新帧头</text>
+<rect x="412.5" y="634" width="165" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="495" y="669.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">失败时复查配置</text>
+</svg>

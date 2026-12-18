@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="716" viewBox="0 0 680 716"><title>上位机模块与数据流</title>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M340,82 L340,123 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M313,184 L313,197 Q313,204 306,204 L157,204 Q150,204 150,211 L150,225 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M150,286 L150,327 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M367,184 L367,197 Q367,204 374,204 L443,204 Q450,204 450,211 L450,225 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M477,286 L477,299 Q477,306 470,306 L457,306 Q450,306 450,313 L450,327 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M450,388 L450,429 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M450,490 L450,531 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M450,592 L450,605 Q450,612 443,612 L374,612 Q367,612 367,619 L367,633 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M150,592 L150,605 Q150,612 157,612 L306,612 Q313,612 313,619 L313,633 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<path d="M402,286 L402,299 Q402,306 395,306 L288,306 Q281,306 281,313 L281,504 Q281,511 274,511 L189,511 Q182,511 182,518 L182,531 m-4,-5 l4,5 4,-5" stroke="#8a939c" stroke-width="1.15" fill="none" stroke-linejoin="round"/>
+<rect x="262" y="22" width="156" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="340" y="57.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">串口后台接收</text>
+<rect x="249.5" y="124" width="181" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="340" y="159.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">主线程解帧与校验</text>
+<rect x="72" y="226" width="156" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="150" y="261.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">控制应答匹配</text>
+<rect x="365.5" y="226" width="169" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="450" y="261.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">ADC 解包与录制</text>
+<rect x="72" y="328" width="156" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="150" y="363.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">设备状态更新</text>
+<rect x="351.5" y="328" width="197" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="450" y="363.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">温度补偿与回波检测</text>
+<rect x="367.5" y="430" width="165" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="450" y="465.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">水底与鱼迹跟踪</text>
+<rect x="372" y="532" width="156" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="450" y="567.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">瀑布图与鱼标</text>
+<rect x="72" y="532" width="156" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="150" y="567.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">原始波形</text>
+<rect x="257.5" y="634" width="165" height="60" rx="16" fill="#e3f3ff" stroke="#d3dde6"/><text x="340" y="669.5" text-anchor="middle" font-family="Microsoft YaHei" font-size="15" font-weight="bold" fill="#0058a8">上位机界面刷新</text>
+</svg>
